@@ -1,15 +1,15 @@
 import './WhitePart.css'
 
 const ticker = [
-  'Green Farms', 'Ventures', 'Supply Chain', 'Logistics',
-  'Infrastructure', 'Innovation', 'Sustainability', 'Growth',
+  'Capital', 'Realty', 'Ventures', 'Strategy', 'Foods & Agri',
+  'Infrastructure', 'Technologies', 'Hospitality', 'Exports',
 ]
 
 const stats = [
-  ['12+', 'Years operating'],
-  ['4', 'Verticals'],
-  ['500+', 'People strong'],
-  ['8 states', 'Presence across India'],
+  ['9', 'Group businesses'],
+  ['1', 'EPC Group'],
+  ['9', 'Focus areas'],
+  ['India', 'Home market'],
 ]
 
 // Local project's white ticker and manifesto, isolated from the repository's dark styles.
@@ -34,12 +34,12 @@ export function WhitePart() {
           </h2>
           <div className="epc-manifesto__bottom">
             <p className="epc-manifesto__description">
-              EPC Group was founded on a singular belief: that the most enduring
-              value is created at the intersection of land, capital, and movement.
-              We operate across verticals that others see as separate —
-              we see as connected.
+              EPC Group brings together businesses in capital, real estate,
+              ventures, strategy, food and agriculture, infrastructure,
+              technology, hospitality and exports. Each has its own focus;
+              together they connect ideas, assets and opportunities.
               <br /><br />
-              Our ambition is systemic. Our execution is surgical.
+              Built in India, with a view to wider markets.
             </p>
             <div className="epc-manifesto__stats">
               {stats.map(([value, label]) => (

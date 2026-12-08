@@ -9,28 +9,19 @@ type Company = {
   code: string
   name: string
   sector: string
-  since: string
 }
 
 const COMPANIES: Company[] = [
-  { code: 'EPC-01', name: 'Northline Logistics', sector: 'Freight and warehousing', since: '2009' },
-  { code: 'EPC-02', name: 'Halden Energy', sector: 'Solar and grid contracting', since: '2011' },
-  { code: 'EPC-03', name: 'Meridian Software', sector: 'Custom business software', since: '2014' },
-  { code: 'EPC-04', name: 'Ostra Capital', sector: 'Private lending', since: '2015' },
-  { code: 'EPC-05', name: 'Kiln Manufacturing', sector: 'Precision components', since: '2017' },
-  { code: 'EPC-06', name: 'Tessel Health', sector: 'Clinic operations', since: '2019' },
+  { code: 'EPC-01', name: 'EPC Capital Private Limited', sector: 'Venture capital, angel investments, private equity, startup investments and co-investments' },
+  { code: 'EPC-02', name: 'EPC Realty Private Limited', sector: 'Real estate development, land JVs, residential projects and plotted developments' },
+  { code: 'EPC-03', name: 'EPC Ventures Private Limited', sector: 'Operating businesses, startup incubation and new ventures' },
+  { code: 'EPC-04', name: 'EPC Strategy Private Limited', sector: 'Strategy consulting, business advisory, fundraising and corporate advisory' },
+  { code: 'EPC-05', name: 'EPC Foods / EPC Agri Private Limited', sector: 'Agriculture, food processing, exports and related businesses' },
+  { code: 'EPC-06', name: 'EPC Infrastructure Private Limited', sector: 'Construction, infrastructure, development contracting and project execution' },
+  { code: 'EPC-07', name: 'EPC Technologies Private Limited', sector: 'Technology products, SaaS, AI and software ventures' },
+  { code: 'EPC-08', name: 'EPC Hospitality Private Limited', sector: 'Hotels, serviced apartments, restaurants and hospitality assets' },
+  { code: 'EPC-09', name: 'EPC Exports Private Limited', sector: 'International trading, agricultural exports and other export businesses' },
 ]
-
-type Partner = {
-  name: string
-  src?: string
-  w?: number
-  h?: number
-}
-
-const PARTNERS: Partner[] = [1, 2, 3, 4, 5, 6].map((n) => ({
-  name: `Partner ${String(n).padStart(2, '0')}`,
-}))
 
 // ============================================================================
 // Hooks
@@ -90,12 +81,6 @@ const Rays = ({ size = 28 }: { size?: number }) => (
   </svg>
 )
 
-const Placeholder = ({ width, height, label }: { width: number; height: number; label: string }) => (
-  <div className="ph mono rv" style={{ minHeight: Math.min(height / 3, 320) }}>
-    Image slot / {label} / replace with {width} x {height} px
-  </div>
-)
-
 const Section = ({ variant, children }: { variant: 'dark' | 'light'; children: React.ReactNode }) => (
   <section className={variant}>
     <div className="wrap">{children}</div>
@@ -133,81 +118,6 @@ const ColumnGradient = () => {
       <i />
       <i />
     </div>
-  )
-}
-
-const Partners = () => {
-  const [currentIndex, setCurrentIndex] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
-  const [isVisible, setIsVisible] = useState(false)
-  const ref = useRef<HTMLDivElement>(null)
-  const prefersReducedMotion = matchMedia('(prefers-reduced-motion:reduce)').matches
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(([entry]) => setIsVisible(entry.isIntersecting))
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    if (prefersReducedMotion || isPaused || !isVisible) return
-    const interval = setInterval(() => {
-      if (!document.hidden) {
-        setCurrentIndex((prev) => (prev + 1) % PARTNERS.length)
-      }
-    }, 3500)
-    return () => clearInterval(interval)
-  }, [isPaused, isVisible, prefersReducedMotion])
-
-  const visiblePartners = Array.from({ length: 5 }, (_, k) => PARTNERS[(currentIndex + k) % PARTNERS.length])
-
-  return (
-    <Section variant="dark">
-      <SectionHead code="06 / Partners" title="Who we work alongside." />
-      <div
-        ref={ref}
-        className="rv"
-        style={{ gridColumn: '1/-1' }}
-        onPointerEnter={() => setIsPaused(true)}
-        onPointerLeave={() => setIsPaused(false)}
-        onFocus={() => setIsPaused(true)}
-        onBlur={() => setIsPaused(false)}
-      >
-        <ul className="pl" aria-label="Partner logos">
-          {visiblePartners.map((partner, index) => (
-            <li key={`${currentIndex}-${index}`} className="pc" style={{ '--i': index } as React.CSSProperties}>
-              {partner.src ? (
-                <img
-                  src={partner.src}
-                  alt={partner.name + ' logo'}
-                  width={partner.w || 160}
-                  height={partner.h || 56}
-                  loading="lazy"
-                />
-              ) : (
-                <div className="plc">
-                  <span className="mono">Logo slot / {partner.name}</span>
-                  <span className="mono">Replace with 240 x 80 px</span>
-                </div>
-              )}
-            </li>
-          ))}
-        </ul>
-        <div className="seg" role="group" aria-label="Partner sets">
-          {PARTNERS.map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              aria-label={`Show partner set ${index + 1}`}
-              aria-current={index === currentIndex}
-              onClick={() => setCurrentIndex(index)}
-            />
-          ))}
-        </div>
-      </div>
-    </Section>
   )
 }
 
@@ -282,11 +192,11 @@ const HomePage = () => {
             EPC Group / Holding company
           </p>
           <h1 className="doto rv">
-            Six companies. One standard.
+            Nine businesses. One group.
           </h1>
           <p className="c-body rv" style={{ gridColumn: '7/12', marginTop: 48 }}>
-            EPC Group owns and operates businesses in logistics, energy, software, lending, manufacturing and
-            health. We keep each one independent and hold all of them to the same numbers.
+            EPC Group spans capital, real estate, ventures, strategy, food, infrastructure,
+            technology, hospitality and exports in India.
           </p>
           <div className="c-body rv" style={{ gridColumn: '7/12', marginTop: 32 }}>
             <a className="btn" href="#/contact">
@@ -302,8 +212,8 @@ const HomePage = () => {
       <Section variant="dark">
         <SectionHead code="02 / Problem" title="Growing a business splits your attention." />
         <p className="c-body rv">
-          Every new vendor, system and hire adds a decision. Owners end up running logistics in the morning and
-          chasing software bugs at night. Most outside partners solve one piece and leave the rest to you.
+          Every new project brings decisions about capital, partners, technology and execution.
+          EPC Group connects focused businesses across those needs.
         </p>
         <p className="c-body rv" style={{ marginTop: 16 }}>
           EPC Group is built so one conversation can reach every function you depend on.
@@ -313,9 +223,9 @@ const HomePage = () => {
       <Section variant="light">
         <SectionHead code="03 / Process" title="Three steps to a working relationship." />
         {[
-          ['01', 'Tell us what you run', 'A 20 minute call. We ask about your operations, not your pitch.'],
+          ['01', 'Tell us what you are building', 'Share your business, project or opportunity with the group.'],
           ['02', 'We match one company to the problem', 'Each EPC company works independently. You deal with the one that fits.'],
-          ['03', 'You get a written scope in 5 days', 'Price, timeline and who is responsible. No retainer to read it.'],
+          ['03', 'We define the next steps', 'The relevant team follows up with a clear scope and responsibilities.'],
         ].map(([code, title, description], index) => (
           <div
             className="row rv"
@@ -330,7 +240,7 @@ const HomePage = () => {
       </Section>
 
       <Section variant="dark">
-        <SectionHead code="04 / Services" title="What the group does." />
+        <SectionHead code="04 / Businesses" title="The EPC companies." />
         {COMPANIES.map((company, index) => (
           <a
             className="row rv"
@@ -341,45 +251,16 @@ const HomePage = () => {
             <span className="i mono">0{index + 1}</span>
             <h3 className="n">{company.name}</h3>
             <span className="s">{company.sector}</span>
-            <span className="t mono">{company.since}</span>
           </a>
         ))}
       </Section>
 
       <Section variant="light">
-        <SectionHead code="05 / Clients" title="What owners tell us." />
+        <SectionHead code="05 / FAQ" title="Questions we get." />
         {[
-          [
-            'Our freight costs dropped 11% in the first year and the invoices finally match the shipments.',
-            'Client Name, Owner, Company A',
-          ],
-          [
-            'They shipped the first working version in six weeks and told us what they would not build.',
-            'Client Name, Founder, Company B',
-          ],
-        ].map(([quote, attribution], index) => (
-          <div
-            className="row rv"
-            key={attribution}
-            style={{ '--row-delay': `${index * 50}ms` } as React.CSSProperties}
-          >
-            <p className="n" style={{ gridColumn: '1/8', color: '#000', fontSize: 24, letterSpacing: '-.02em', lineHeight: 1.2, maxWidth: '34ch' }}>
-              {quote}
-            </p>
-            <span className="mono s">{attribution}</span>
-          </div>
-        ))}
-      </Section>
-
-      <Partners />
-
-      <Section variant="light">
-        <SectionHead code="07 / FAQ" title="Questions we get." />
-        {[
-          ['Do I have to work with more than one company?', 'No. Most clients start with one.'],
-          ['What size of business do you work with?', 'Typically 10 to 500 employees. We say so on the first call if we are not a fit.'],
-          ['Where is the group based?', 'Placeholder City, Country. Replace with the head office address.'],
-          ['How is client information stored?', 'Contact details you submit are used only to reply to you.'],
+          ['What businesses are in EPC Group?', 'Nine businesses across capital, real estate, ventures, strategy, food and agriculture, infrastructure, technology, hospitality and exports.'],
+          ['Can I contact a specific EPC company?', 'Yes. Tell us which company or sector you are interested in when you get in touch.'],
+          ['Where does EPC Group operate?', 'The group is based in India. Its export business focuses on international trade.'],
         ].map(([question, answer]) => (
           <details key={question} className="rv">
             <summary>{question}</summary>
@@ -425,83 +306,24 @@ const Page = ({ code, title, children }: PageProps) => {
 }
 
 const AboutPage = () => (
-  <Page code="About" title="A group, not a conglomerate.">
+  <Page code="About" title="Nine businesses. Shared ambition.">
     <p className="c-body rv">
-      EPC Group was founded in 2009 by Placeholder Founder to run one freight company. Each business since has been
-      added only when an existing client needed it and no one else did it well. We report every company on one set of
-      numbers.
+      EPC Group brings together nine businesses across investment, real estate,
+      advisory, agriculture, infrastructure, technology, hospitality and international trade.
+      Each company focuses on its own sector while contributing to a broader group.
     </p>
-    <Placeholder width={1440} height={900} label="Head office exterior" />
   </Page>
 )
 
 const BusinessesPage = () => (
-  <Page code="Businesses" title="Six companies.">
+  <Page code="Businesses" title="Nine companies.">
     <>
       {COMPANIES.map((company) => (
         <div className="row rv" key={company.code}>
           <span className="i mono">{company.code}</span>
           <h3 className="n">{company.name}</h3>
           <span className="s">{company.sector}</span>
-          <span className="t mono">{company.since}</span>
         </div>
-      ))}
-    </>
-  </Page>
-)
-
-const LeadershipPage = () => (
-  <Page code="Leadership" title="Who answers the phone.">
-    <>
-      {[
-        ['Placeholder Name', 'Founder and Chair'],
-        ['Placeholder Name', 'Chief Executive'],
-        ['Placeholder Name', 'Chief Financial Officer'],
-      ].map(([name, role]) => (
-        <div className="row rv" key={role}>
-          <h3 className="n">{name}</h3>
-          <span className="s mono">{role}</span>
-        </div>
-      ))}
-    </>
-    <Placeholder width={800} height={1000} label="Leadership portrait" />
-  </Page>
-)
-
-const NewsPage = () => (
-  <Page code="News" title="Recent.">
-    <>
-      {[
-        ['12 Sep 2026', 'Halden Energy completes a 4 MW solar install'],
-        ['03 Aug 2026', 'Northline Logistics opens a second warehouse'],
-        ['19 Jun 2026', 'Meridian Software releases version 3'],
-      ].map(([date, headline]) => (
-        <div className="row rv" key={headline}>
-          <span className="i mono" style={{ gridColumn: '1/3' }}>
-            {date}
-          </span>
-          <h3 className="n" style={{ gridColumn: '3/-1' }}>
-            {headline}
-          </h3>
-        </div>
-      ))}
-    </>
-  </Page>
-)
-
-const CareersPage = () => (
-  <Page code="Careers" title="Open roles.">
-    <>
-      {[
-        ['Operations Analyst', 'Northline Logistics', 'Full time'],
-        ['Frontend Engineer', 'Meridian Software', 'Full time'],
-        ['Site Supervisor', 'Halden Energy', 'Contract'],
-      ].map(([role, company, type]) => (
-        <a className="row rv" href="#/contact" key={role}>
-          <h3 className="n">{role}</h3>
-          <span className="s">{company}</span>
-          <span className="t mono">{type}</span>
-        </a>
       ))}
     </>
   </Page>
@@ -563,9 +385,6 @@ const ROUTES: RouteConfig = {
   '/': ['Home', HomePage],
   '/about': ['About', AboutPage],
   '/businesses': ['Businesses', BusinessesPage],
-  '/leadership': ['Leadership', LeadershipPage],
-  '/news': ['News', NewsPage],
-  '/careers': ['Careers', CareersPage],
   '/contact': ['Contact', ContactPage],
 }
 
@@ -617,7 +436,7 @@ export default function App() {
   useEffect(() => {
     document.title =
       currentPath === '/'
-        ? 'EPC Group | Holding company for logistics, energy, software and more'
+        ? 'EPC Group | Nine businesses across India'
         : `${pageName} | EPC Group`
   }, [currentPath, pageName])
 
@@ -649,9 +468,9 @@ export default function App() {
       </main>
       <footer className="dark">
         <div className="wrap">
-          <span className="mono">EPC Group / Placeholder address</span>
-          <span className="mono">hello@example.com</span>
-          <span className="mono">2026 EPC Group / build 3</span>
+          <span className="mono">EPC Group / India</span>
+          <a className="mono" href="mailto:connect@epcgroup.in">connect@epcgroup.in</a>
+          <span className="mono">© 2026 EPC Group</span>
         </div>
       </footer>
     </>
