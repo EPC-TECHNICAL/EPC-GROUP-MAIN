@@ -4,15 +4,8 @@ import { ContactFormManager } from '../utils/hashMapExamples'
 import '../styles/ContactForm.css'
 
 // Initialize Supabase client
-declare global {
-  interface ImportMetaEnv {
-    VITE_SUPABASE_URL: string
-    VITE_SUPABASE_KEY: string
-  }
-}
-
-const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string) || ''
-const supabaseKey = (import.meta.env.VITE_SUPABASE_KEY as string) || ''
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || ''
+const supabaseKey = import.meta.env.VITE_SUPABASE_KEY || ''
 
 const supabase = createClient(
   supabaseUrl || '',
