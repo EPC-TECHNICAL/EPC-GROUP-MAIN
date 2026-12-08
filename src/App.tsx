@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import WhitePart from './components/WhitePart'
+import { aboutParagraphs, aboutLocations } from './aboutCopy'
+
+const groupMotion = new URL('../assets/hero-bg.mp4', import.meta.url).href
 
 // ============================================================================
 // Types & Data
@@ -81,8 +84,8 @@ const Rays = ({ size = 28 }: { size?: number }) => (
   </svg>
 )
 
-const Section = ({ variant, children }: { variant: 'dark' | 'light'; children: React.ReactNode }) => (
-  <section className={variant}>
+const Section = ({ variant, className = '', children }: { variant: 'dark' | 'light'; className?: string; children: React.ReactNode }) => (
+  <section className={`${variant} ${className}`}>
     <div className="wrap">{children}</div>
   </section>
 )
@@ -103,25 +106,73 @@ const SectionHead = ({ code, title }: { code: string; title: string }) => (
 
 const HomePage = () => {
   const revealRef = useReveal()
+  const motionRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const video = motionRef.current
+    if (!video) return
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+    let inView = false
+    const updatePlayback = () => {
+      if (inView && !document.hidden && !reducedMotion.matches) {
+        video.play().catch(() => {})
+      } else {
+        video.pause()
+        if (reducedMotion.matches && video.readyState >= 1) video.currentTime = 0.8
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting
+      updatePlayback()
+    }, { threshold: 0.1 })
+    observer.observe(video)
+    document.addEventListener('visibilitychange', updatePlayback)
+    reducedMotion.addEventListener('change', updatePlayback)
+    video.addEventListener('loadedmetadata', updatePlayback)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', updatePlayback)
+      reducedMotion.removeEventListener('change', updatePlayback)
+      video.removeEventListener('loadedmetadata', updatePlayback)
+      video.pause()
+    }
+  }, [])
 
   return (
     <div ref={revealRef}>
-      <section className="dark hero-photo">
+      <section className="dark hero-video silver-hero">
+        <video ref={motionRef} className="hero-video-bg" muted loop playsInline preload="auto" aria-hidden="true">
+          <source src={groupMotion} type="video/mp4" />
+        </video>
+        <div className="wrap silver-hero__content">
+          <p className="mono c-meta rv"><span className="dot" />EPC Group / Holding company</p>
+          <h1 className="doto rv">Nine companies. One standard.</h1>
+          <p className="c-body rv silver-hero__description">
+            EPC Group owns and operates businesses in capital, real estate, ventures, strategy,
+            food, infrastructure, technology, hospitality and exports. We keep each one independent
+            and hold all of them to the same numbers.
+          </p>
+          <div className="c-body rv silver-hero__action">
+            <a className="btn" href="#/contact"><span className="dot" />Start a conversation</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="dark hero-photo photo-feature">
         <div className="hero-photo__image" aria-hidden="true" />
         <div className="wrap hero-photo__content">
           <p className="hero-photo__eyebrow rv">EPC Group <span>India</span></p>
-          <h1 className="rv">A group built for what comes next.</h1>
+          <h2 className="rv">A group built for what comes next.</h2>
           <div className="hero-photo__bottom rv">
             <p>Nine businesses spanning investment, real estate, advisory, technology and more.</p>
             <a href="#/businesses">Explore our businesses <span aria-hidden="true">↗</span></a>
           </div>
         </div>
-        <p className="hero-photo__caption">Mumbai, India · Representative stock photograph</p>
       </section>
 
       <WhitePart />
 
-      <Section variant="dark">
+      <Section variant="dark" className="businesses-section">
         <SectionHead code="Our businesses" title="Nine companies. Distinct expertise." />
         {COMPANIES.map((company, index) => (
           <a
@@ -133,6 +184,7 @@ const HomePage = () => {
             <span className="i mono">0{index + 1}</span>
             <h3 className="n">{company.name}</h3>
             <span className="s">{company.sector}</span>
+            <span className="row__arrow" aria-hidden="true">↗</span>
           </a>
         ))}
       </Section>
@@ -173,11 +225,30 @@ const Page = ({ code, title, children }: PageProps) => {
 
 const AboutPage = () => (
   <Page code="About" title="Nine businesses. Shared ambition.">
-    <p className="c-body rv">
-      EPC Group brings together nine businesses across investment, real estate,
-      advisory, agriculture, infrastructure, technology, hospitality and international trade.
-      Each company focuses on its own sector while contributing to a broader group.
-    </p>
+    <div className="about-page__overview rv">
+      <p className="about-page__section-label mono">Overview</p>
+      <div className="about-page__copy">
+        {aboutParagraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        <a href="https://www.linkedin.com/company/epc-group-pgf/about/" target="_blank" rel="noopener noreferrer">
+          Visit EPC Group on LinkedIn <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+    <div className="about-page__details rv">
+      <div><span className="mono">Phone</span><a href="tel:+919739610354">9739610354</a></div>
+      <div><span className="mono">Industry</span><strong>Holding Companies</strong></div>
+    </div>
+    <div className="about-page__locations rv">
+      <p className="about-page__section-label mono">India / Locations</p>
+      <div className="about-page__location-list">
+        {aboutLocations.map((location) => (
+          <div key={location.label}>
+            <span className="mono">{location.label}</span>
+            <p>{location.address}</p>
+          </div>
+        ))}
+      </div>
+    </div>
   </Page>
 )
 
@@ -335,13 +406,10 @@ export default function App() {
       <footer className="dark">
         <div className="wrap">
           <span className="mono">EPC Group / India</span>
-          <a className="mono" href="mailto:connect@epcgroup.in">connect@epcgroup.in</a>
+          <div className="footer-links mono">
+            <a href="https://www.linkedin.com/company/epc-group-pgf/about/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
           <span className="mono">© 2026 EPC Group</span>
-          <p className="photo-credits">
-            Stock photography: <a href="https://unsplash.com/photos/modern-skyscrapers-in-a-bustling-city-skyline-6LraV7gfbWs">Zoshua Colah</a>,{' '}
-            <a href="https://unsplash.com/photos/a-tall-building-with-a-lot-of-windows-and-a-lot-of-scaffolding-on-zc5B3H1W1E8">Parth Savani</a> and{' '}
-            <a href="https://unsplash.com/photos/a-woman-standing-in-a-field-holding-a-plant-Q_qU3YDaPLA">EqualStock</a> / Unsplash.
-          </p>
         </div>
       </footer>
     </>

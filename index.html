@@ -15,15 +15,16 @@
         "@type": "LocalBusiness",
         "name": "EPC Group",
         "description": "Indian business group with nine companies across investment, real estate, agriculture, infrastructure, technology and more.",
-        "email": "connect@epcgroup.in",
         "address": {
           "@type": "PostalAddress",
           "addressCountry": "IN"
         }
       }
     </script>
-    <!-- Static copy of the form so Netlify detects it at deploy time -->
-    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  </head>
+  <body>
+    <!-- Static copy of the form for Netlify Forms detection at deploy time. -->
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
       <input name="form-name">
       <input name="bot-field">
       <input name="name">
@@ -32,8 +33,6 @@
       <input name="phone">
       <textarea name="message"></textarea>
     </form>
-  </head>
-  <body>
     <div id="root"><noscript>EPC Group: holding company. Enable JavaScript to view this site.</noscript></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
