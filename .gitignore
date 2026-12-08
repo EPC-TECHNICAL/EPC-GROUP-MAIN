@@ -3,4 +3,5 @@ dist/
 .vscode/
 .env.local
 *.log
+*.tsbuildinfo
 .DS_Store

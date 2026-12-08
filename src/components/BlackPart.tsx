@@ -20,8 +20,6 @@
  * └─ index.ts           (barrel export for easy importing)
  */
 
-import React from 'react'
-
 // ============================================================================
 // INSTRUCTIONS FOR DEVELOPER 1 (BLACK PART)
 // ============================================================================
@@ -36,7 +34,7 @@ import React from 'react'
 //
 // ============================================================================
 
-export function BlackPart(): JSX.Element {
+export function BlackPart() {
   return (
     <div className="black-part-container">
       {/*

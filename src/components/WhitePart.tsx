@@ -1,171 +1,57 @@
-/**
- * WhitePart Component
- *
- * Developer 2's Design System & Components
- *
- * This is the main container for all white-themed components and UI elements.
- * Organize your subcomponents in src/components/white/ directory.
- *
- * @component
- * @example
- * ```tsx
- * <WhitePart />
- * ```
- *
- * Directory structure:
- * src/components/white/
- * ├─ Sidebar.tsx        (sidebar navigation)
- * ├─ Form.tsx           (contact or data entry form)
- * ├─ Card.tsx           (reusable card component)
- * └─ index.ts           (barrel export for easy importing)
- */
+import './WhitePart.css'
 
-import React from 'react'
+const ticker = [
+  'Green Farms', 'Ventures', 'Supply Chain', 'Logistics',
+  'Infrastructure', 'Innovation', 'Sustainability', 'Growth',
+]
 
-// ============================================================================
-// INSTRUCTIONS FOR DEVELOPER 2 (WHITE PART)
-// ============================================================================
-//
-// 1. Create your components in src/components/white/ directory
-// 2. Import them here in WhitePart.tsx
-// 3. Render them in the JSX below
-// 4. Use CSS classes from src/index.css for consistent styling
-// 5. Add comments like this to explain component purpose
-// 6. Test on mobile and desktop
-// 7. Push to your branch: git push origin dev2-white-part
-//
-// ============================================================================
+const stats = [
+  ['12+', 'Years operating'],
+  ['4', 'Verticals'],
+  ['500+', 'People strong'],
+  ['8 states', 'Presence across India'],
+]
 
-export function WhitePart(): JSX.Element {
+// Local project's white ticker and manifesto, isolated from the repository's dark styles.
+export function WhitePart() {
   return (
-    <div className="white-part-container">
-      {/*
-        ═════════════════════════════════════════════════════════════════
-        YOUR COMPONENTS GO HERE
-        ═════════════════════════════════════════════════════════════════
-
-        Replace this section with your actual components.
-
-        Example:
-
-        import { Sidebar } from './white/Sidebar'
-        import { Form } from './white/Form'
-
-        return (
-          <>
-            <Sidebar />
-            <section className="light">
-              <div className="wrap">
-                <h2>Your Section</h2>
-                <Form title="Get Started" />
-              </div>
-            </section>
-          </>
-        )
-      */}
-
-      <section className="light" style={{ padding: '96px 0', minHeight: '100vh' }}>
-        <div className="wrap">
-          <div style={{ gridColumn: '1/-1', textAlign: 'center' }}>
-            <p className="mono" style={{ marginBottom: '24px', color: '#6b6b6b' }}>
-              <span className="dot" />
-              Developer 2 — White Part
+    <div className="epc-white-part">
+      <div className="epc-white-ticker" aria-label="EPC Group sectors">
+        <div className="epc-white-ticker__track">
+          {[...ticker, ...ticker].map((item, index) => (
+            <span className="epc-white-ticker__item" key={index}>
+              {item}<span className="epc-white-ticker__dot" aria-hidden="true" />
+            </span>
+          ))}
+        </div>
+      </div>
+      <section className="epc-manifesto light" id="about">
+        <div className="epc-manifesto__background" aria-hidden="true">EPC</div>
+        <div className="epc-manifesto__inner">
+          <p className="epc-manifesto__label">Manifesto</p>
+          <h2 className="epc-manifesto__statement">
+            We don&apos;t just enter markets. <em>We build</em> the infrastructure behind them.
+          </h2>
+          <div className="epc-manifesto__bottom">
+            <p className="epc-manifesto__description">
+              EPC Group was founded on a singular belief: that the most enduring
+              value is created at the intersection of land, capital, and movement.
+              We operate across verticals that others see as separate —
+              we see as connected.
+              <br /><br />
+              Our ambition is systemic. Our execution is surgical.
             </p>
-            <h1 className="rv" style={{ color: '#000' }}>
-              Build Your UI Here
-            </h1>
-            <p
-              className="c-body rv"
-              style={{
-                gridColumn: '7/12',
-                marginTop: '48px',
-                marginLeft: 'auto',
-                marginRight: 'auto',
-                color: '#6b6b6b',
-              }}
-            >
-              This is a placeholder for the white design system. Replace it with your own
-              components. Check DEVELOPER.md for detailed instructions and best practices.
-            </p>
-
-            <div
-              className="c-body rv"
-              style={{
-                gridColumn: '1/-1',
-                marginTop: '48px',
-                display: 'flex',
-                justifyContent: 'center',
-                gap: '16px',
-              }}
-            >
-              <a href="#/contact" className="btn">
-                <span className="dot" style={{ margin: 0 }} />
-                Get Started
-              </a>
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" className="btn">
-                <span className="dot" style={{ margin: 0 }} />
-                Learn More
-              </a>
-            </div>
-          </div>
-
-          {/* Quick reference for styling */}
-          <div
-            style={{
-              gridColumn: '1/-1',
-              marginTop: '96px',
-              paddingTop: '48px',
-              borderTop: '1px solid #d6d6d6',
-            }}
-          >
-            <h3 style={{ color: '#000', marginBottom: '24px' }}>Quick Reference</h3>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))',
-                gap: '24px',
-              }}
-            >
-              <div style={{ padding: '16px', backgroundColor: '#f5f5f5', borderRadius: '4px' }}>
-                <p className="mono" style={{ marginBottom: '8px', color: '#000' }}>
-                  Component Tips
-                </p>
-                <ul style={{ fontSize: '14px', lineHeight: '1.6', color: '#6b6b6b' }}>
-                  <li>Use TypeScript interfaces for props</li>
-                  <li>Add JSDoc comments</li>
-                  <li>Import from barrel exports</li>
-                  <li>Keep components focused</li>
-                </ul>
-              </div>
-              <div style={{ padding: '16px', backgroundColor: '#f5f5f5', borderRadius: '4px' }}>
-                <p className="mono" style={{ marginBottom: '8px', color: '#000' }}>
-                  File Structure
-                </p>
-                <ul style={{ fontSize: '14px', lineHeight: '1.6', color: '#6b6b6b' }}>
-                  <li>src/components/white/</li>
-                  <li>├─ YourComponent.tsx</li>
-                  <li>├─ AnotherComponent.tsx</li>
-                  <li>└─ index.ts</li>
-                </ul>
-              </div>
-              <div style={{ padding: '16px', backgroundColor: '#f5f5f5', borderRadius: '4px' }}>
-                <p className="mono" style={{ marginBottom: '8px', color: '#000' }}>
-                  Next Steps
-                </p>
-                <ul style={{ fontSize: '14px', lineHeight: '1.6', color: '#6b6b6b' }}>
-                  <li>Read DEVELOPER.md</li>
-                  <li>Read COMPONENTS.md</li>
-                  <li>Create your first component</li>
-                  <li>Test and iterate</li>
-                </ul>
-              </div>
+            <div className="epc-manifesto__stats">
+              {stats.map(([value, label]) => (
+                <div className="epc-manifesto__stat" key={label}>
+                  <strong>{value}</strong>
+                  <span>{label}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
-
-      {/* Additional sections for your components */}
-      {/* Add more of your white-themed sections below */}
     </div>
   )
 }

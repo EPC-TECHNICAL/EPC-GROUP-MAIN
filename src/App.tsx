@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import WhitePart from './components/WhitePart'
 
 // ============================================================================
 // Types & Data
@@ -110,60 +111,6 @@ const SectionHead = ({ code, title }: { code: string; title: string }) => (
     <h2 className="rv">{title}</h2>
   </>
 )
-
-const Counter = ({ value }: { value: string }) => {
-  const finalNumber = parseInt(value.replace(/,/g, ''), 10)
-  const [count, setCount] = useState(finalNumber)
-  const ref = useRef<HTMLSpanElement>(null)
-
-  useEffect(() => {
-    const el = ref.current
-    if (!el || matchMedia('(prefers-reduced-motion:reduce)').matches) return
-
-    let rafId = 0
-    let hasStarted = false
-
-    const animate = () => {
-      const startTime = performance.now()
-      const tick = (currentTime: number) => {
-        const progress = Math.min(1, (currentTime - startTime) / 300)
-        setCount(Math.round(finalNumber * (1 - Math.pow(1 - progress, 3))))
-        if (progress < 1) {
-          rafId = requestAnimationFrame(tick)
-        }
-      }
-      rafId = requestAnimationFrame(tick)
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasStarted) {
-          hasStarted = true
-          observer.disconnect()
-          setCount(0)
-          animate()
-        }
-      },
-      { threshold: 0.6 }
-    )
-
-    const start = () => observer.observe(el)
-
-    if ((window as any).__intro) {
-      addEventListener('epc:intro-done', start, { once: true })
-    } else {
-      start()
-    }
-
-    return () => {
-      cancelAnimationFrame(rafId)
-      observer.disconnect()
-      removeEventListener('epc:intro-done', start)
-    }
-  }, [finalNumber])
-
-  return <span ref={ref}>{count.toLocaleString('en-US')}</span>
-}
 
 const ColumnGradient = () => {
   const ref = useRef<HTMLDivElement>(null)
@@ -350,28 +297,7 @@ const HomePage = () => {
         </div>
       </section>
 
-      <Section variant="light">
-        <SectionHead code="01 / Proof" title="The numbers, stated plainly." />
-        {[
-          ['6', 'operating companies'],
-          ['1,240', 'employees'],
-          ['17', 'years in business'],
-          ['14', 'states served'],
-        ].map(([number, label], index) => (
-          <div
-            className="stat rv"
-            key={label}
-            style={{ '--stat-delay': `${index * 60}ms` } as React.CSSProperties}
-          >
-            <div className="big">
-              <Counter value={number} />
-            </div>
-            <p className="mono" style={{ marginTop: 12 }}>
-              {label}
-            </p>
-          </div>
-        ))}
-      </Section>
+      <WhitePart />
 
       <Section variant="dark">
         <SectionHead code="02 / Problem" title="Growing a business splits your attention." />
@@ -512,7 +438,7 @@ const AboutPage = () => (
 const BusinessesPage = () => (
   <Page code="Businesses" title="Six companies.">
     <>
-      {COMPANIES.map((company, index) => (
+      {COMPANIES.map((company) => (
         <div className="row rv" key={company.code}>
           <span className="i mono">{company.code}</span>
           <h3 className="n">{company.name}</h3>
@@ -588,7 +514,7 @@ const ContactPage = () => (
       method="POST"
       action="/thank-you.html"
       data-netlify="true"
-      netlifyHoneypot="bot-field"
+      data-netlify-honeypot="bot-field"
     >
       <input type="hidden" name="form-name" value="contact" />
       <p hidden>
