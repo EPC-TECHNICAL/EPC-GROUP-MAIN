@@ -1,27 +1,43 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>EPC Group | Holding company for logistics, energy, software and more</title>
-<meta name="description" content="EPC Group owns and operates six independent companies in logistics, energy, software, lending, manufacturing and health. One conversation reaches all of them.">
-<meta name="theme-color" content="#000000"><link rel="icon" href="data:,">
-<link rel="preload" href="assets/fonts/doto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/geist-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<script>(function(){var d=document.documentElement,seen=0;if(/[?&]intro/.test(location.search)){try{sessionStorage.removeItem("epc-intro")}catch(e){}}try{seen=sessionStorage.getItem("epc-intro")}catch(e){}
-if(matchMedia("(prefers-reduced-motion:reduce)").matches||seen){window.__intro=false;return}
-try{sessionStorage.setItem("epc-intro","1")}catch(e){}
-window.__intro=true;d.classList.add("intro");var done=false;
-function end(){if(done)return;done=true;d.classList.remove("intro");window.__intro=false;dispatchEvent(new Event("epc:intro-done"));setTimeout(function(){var n=document.getElementById("intro");if(n)n.remove()},400)}
-var t=setTimeout(end,1100);
-function skip(){clearTimeout(t);var n=document.getElementById("intro");if(n)n.classList.add("skip");end()}
-addEventListener("pointerdown",skip,{once:true});addEventListener("keydown",skip,{once:true})})();</script>
-<link rel="stylesheet" href="assets/style.css?v=5">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"EPC Group","description":"Holding company operating six independent businesses.","url":"https://example.com/","email":"hello@example.com","address":{"@type":"PostalAddress","streetAddress":"Placeholder address","addressLocality":"Placeholder City","addressCountry":"IN"}}</script>
-</head><body>
-<div id="intro" aria-hidden="true"><i class="pn"></i><i class="pn"></i><i class="pn"></i><i class="pn"></i><i class="pn"></i>
-<div class="lg"><i class="r r1"></i><i class="r r2"></i><i class="r r3"></i><i class="r r4"></i><i class="r r5"></i><i class="hub"></i>
-<div class="wm"><svg viewBox="0 0 233 36" width="100%" style="display:block;overflow:visible"><text x="0" y="35.5" font-family="Geist,system-ui,sans-serif" font-weight="700" font-size="50" textLength="233" lengthAdjust="spacingAndGlyphs" fill="#000">EPC GROUP</text></svg></div></div></div>
-<!-- Static copy of the form so Netlify detects it at deploy time -->
-<form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
-<input name="form-name"><input name="bot-field"><input name="name"><input name="company"><input name="email"><input name="phone"><textarea name="message"></textarea></form>
-<div id="root"><noscript>EPC Group: holding company. Enable JavaScript to view this site.</noscript></div>
-<script src="assets/app.js?v=5"></script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>EPC Group | Holding company for logistics, energy, software and more</title>
+    <meta name="description" content="EPC Group owns and operates six independent companies in logistics, energy, software, lending, manufacturing and health. One conversation reaches all of them.">
+    <meta name="theme-color" content="#000000">
+    <link rel="icon" href="data:,">
+    <link rel="preload" href="assets/fonts/doto-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/geist-sans-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "EPC Group",
+        "description": "Holding company operating six independent businesses.",
+        "url": "https://example.com/",
+        "email": "hello@example.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Placeholder address",
+          "addressLocality": "Placeholder City",
+          "addressCountry": "IN"
+        }
+      }
+    </script>
+    <!-- Static copy of the form so Netlify detects it at deploy time -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="form-name">
+      <input name="bot-field">
+      <input name="name">
+      <input name="company">
+      <input name="email">
+      <input name="phone">
+      <textarea name="message"></textarea>
+    </form>
+  </head>
+  <body>
+    <div id="root"><noscript>EPC Group: holding company. Enable JavaScript to view this site.</noscript></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

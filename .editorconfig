@@ -1,0 +1,30 @@
+# EditorConfig - Maintain consistent coding styles across different editors
+# See https://editorconfig.org for more information
+
+root = true
+
+# All files
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+end_of_line = lf
+trim_trailing_whitespace = true
+insert_final_newline = true
+
+# TypeScript/JavaScript
+[*.{ts,tsx,js,jsx}]
+max_line_length = 100
+quote_type = single
+
+# Markdown
+[*.md]
+trim_trailing_whitespace = false
+
+# JSON
+[*.json]
+indent_size = 2
+
+# YAML
+[*.{yml,yaml}]
+indent_size = 2
