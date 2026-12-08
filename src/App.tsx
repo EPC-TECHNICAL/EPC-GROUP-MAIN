@@ -97,32 +97,150 @@ const SectionHead = ({ code, title }: { code: string; title: string }) => (
   </>
 )
 
+const ColumnGradient = () => {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const observer = new IntersectionObserver(([entry]) =>
+      el.classList.toggle('on', entry.isIntersecting)
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div className="cols" ref={ref} aria-hidden="true">
+      <i />
+      <i />
+      <i />
+      <i />
+      <i />
+    </div>
+  )
+}
+
 // ============================================================================
 // Pages
 // ============================================================================
 
 const HomePage = () => {
   const revealRef = useReveal()
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const video = videoRef.current
+    if (!video) return
+
+    const handleVisibility = () => {
+      if (document.hidden) {
+        video.pause()
+      } else {
+        video.play().catch(() => {})
+      }
+    }
+
+    handleVisibility()
+    addEventListener('visibilitychange', handleVisibility)
+    addEventListener('blur', () => video.pause())
+    addEventListener('focus', handleVisibility)
+
+    return () => {
+      removeEventListener('visibilitychange', handleVisibility)
+      removeEventListener('blur', () => video.pause())
+      removeEventListener('focus', handleVisibility)
+    }
+  }, [])
 
   return (
     <div ref={revealRef}>
-      <section className="dark hero-photo">
-        <div className="hero-photo__image" aria-hidden="true" />
-        <div className="wrap hero-photo__content">
-          <p className="hero-photo__eyebrow rv">EPC Group <span>India</span></p>
-          <h1 className="rv">A group built for what comes next.</h1>
-          <div className="hero-photo__bottom rv">
-            <p>Nine businesses spanning investment, real estate, advisory, technology and more.</p>
-            <a href="#/businesses">Explore our businesses <span aria-hidden="true">↗</span></a>
+      <section
+        className="dark hero-video"
+        style={{
+          paddingTop: 120,
+          minHeight: '100dvh',
+          position: 'relative',
+          overflow: 'hidden',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        <video
+          ref={videoRef}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="hero-video-bg"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            zIndex: 0,
+          }}
+        >
+          <source src="assets/hero-bg.mp4" type="video/mp4" />
+        </video>
+        <ColumnGradient />
+        <div className="wrap" style={{ position: 'relative', zIndex: 1 }}>
+          <p className="mono c-meta rv" style={{ marginBottom: 32 }}>
+            <span className="dot" />
+            EPC Group / Holding company
+          </p>
+          <h1 className="doto rv">
+            Nine businesses. One group.
+          </h1>
+          <p className="c-body rv" style={{ gridColumn: '7/12', marginTop: 48 }}>
+            EPC Group spans capital, real estate, ventures, strategy, food, infrastructure,
+            technology, hospitality and exports in India.
+          </p>
+          <div className="c-body rv" style={{ gridColumn: '7/12', marginTop: 32 }}>
+            <a className="btn" href="#/contact">
+              <span className="dot" style={{ margin: 0 }} />
+              Start a conversation
+            </a>
           </div>
         </div>
-        <p className="hero-photo__caption">Mumbai, India · Representative stock photograph</p>
       </section>
 
       <WhitePart />
 
       <Section variant="dark">
-        <SectionHead code="Our businesses" title="Nine companies. Distinct expertise." />
+        <SectionHead code="02 / Problem" title="Growing a business splits your attention." />
+        <p className="c-body rv">
+          Every new project brings decisions about capital, partners, technology and execution.
+          EPC Group connects focused businesses across those needs.
+        </p>
+        <p className="c-body rv" style={{ marginTop: 16 }}>
+          EPC Group is built so one conversation can reach every function you depend on.
+        </p>
+      </Section>
+
+      <Section variant="light">
+        <SectionHead code="03 / Process" title="Three steps to a working relationship." />
+        {[
+          ['01', 'Tell us what you are building', 'Share your business, project or opportunity with the group.'],
+          ['02', 'We match one company to the problem', 'Each EPC company works independently. You deal with the one that fits.'],
+          ['03', 'We define the next steps', 'The relevant team follows up with a clear scope and responsibilities.'],
+        ].map(([code, title, description], index) => (
+          <div
+            className="row rv"
+            key={code}
+            style={{ '--row-delay': `${index * 40}ms` } as React.CSSProperties}
+          >
+            <span className="i mono">{code}</span>
+            <h3 className="n">{title}</h3>
+            <p className="s">{description}</p>
+          </div>
+        ))}
+      </Section>
+
+      <Section variant="dark">
+        <SectionHead code="04 / Businesses" title="The EPC companies." />
         {COMPANIES.map((company, index) => (
           <a
             className="row rv"
@@ -137,14 +255,30 @@ const HomePage = () => {
         ))}
       </Section>
 
-      <section className="light contact-band">
+      <Section variant="light">
+        <SectionHead code="05 / FAQ" title="Questions we get." />
+        {[
+          ['What businesses are in EPC Group?', 'Nine businesses across capital, real estate, ventures, strategy, food and agriculture, infrastructure, technology, hospitality and exports.'],
+          ['Can I contact a specific EPC company?', 'Yes. Tell us which company or sector you are interested in when you get in touch.'],
+          ['Where does EPC Group operate?', 'The group is based in India. Its export business focuses on international trade.'],
+        ].map(([question, answer]) => (
+          <details key={question} className="rv">
+            <summary>{question}</summary>
+            <p>{answer}</p>
+          </details>
+        ))}
+      </Section>
+
+      <section className="dark hasbg">
+        <ColumnGradient />
         <div className="wrap">
           <h2 className="rv" style={{ gridColumn: '1/-1' }}>
-            Let’s start a conversation.
+            Tell us what you run.
           </h2>
           <div className="c-body rv" style={{ gridColumn: '1/6' }}>
             <a className="btn" href="#/contact">
-              Get in touch <span aria-hidden="true">↗</span>
+              <span className="dot" style={{ margin: 0 }} />
+              Start a conversation
             </a>
           </div>
         </div>
@@ -337,11 +471,6 @@ export default function App() {
           <span className="mono">EPC Group / India</span>
           <a className="mono" href="mailto:connect@epcgroup.in">connect@epcgroup.in</a>
           <span className="mono">© 2026 EPC Group</span>
-          <p className="photo-credits">
-            Stock photography: <a href="https://unsplash.com/photos/modern-skyscrapers-in-a-bustling-city-skyline-6LraV7gfbWs">Zoshua Colah</a>,{' '}
-            <a href="https://unsplash.com/photos/a-tall-building-with-a-lot-of-windows-and-a-lot-of-scaffolding-on-zc5B3H1W1E8">Parth Savani</a> and{' '}
-            <a href="https://unsplash.com/photos/a-woman-standing-in-a-field-holding-a-plant-Q_qU3YDaPLA">EqualStock</a> / Unsplash.
-          </p>
         </div>
       </footer>
     </>
