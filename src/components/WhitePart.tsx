@@ -69,7 +69,7 @@ function PhotoCarousel() {
       <div className="epc-carousel__track" ref={trackRef} onScroll={updateActive}>
         {photos.map((photo, index) => (
           <figure className={`epc-carousel__slide${index === active || (visibleCount() === 2 && index === active + 1) ? ' is-visible' : ''}`} key={photo.src}>
-            <div className="epc-carousel__image"><img src={photo.src} alt={photo.alt} loading="lazy" /></div>
+            <div className="epc-carousel__image sector-image"><img src={photo.src} alt={photo.alt} loading="lazy" /></div>
             <figcaption><span>{String(index + 1).padStart(2, '0')}</span>{photo.name}</figcaption>
           </figure>
         ))}
