@@ -11,6 +11,8 @@ The public site is a Vite and React application. Its contact form writes to Supa
 
 The public form inserts into `contact_submissions`. The SQL permits public inserts of the five form fields but limits reads and status updates to users on the `admin_users` allowlist. If the Supabase variables are missing, the form shows a phone contact option instead of pretending a submission succeeded.
 
+For Vercel, set the project URL and publishable key as either `VITE_SUPABASE_URL` / `VITE_SUPABASE_PUBLISHABLE_KEY` or `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. The latter pair is supported for the existing deployment. Apply them to Production and redeploy after changing them. Never set a service role key in either public variable.
+
 To grant inbox access, create the staff member in Supabase Authentication, then run this in the SQL editor with their actual Auth user UUID:
 
 ```sql
