@@ -60,12 +60,12 @@ export function setupSubmissionCache() {
 export function setupContactFormValidation() {
   const validator = new ValidationRules()
 
-  // Define rules for contact form fields
+  // Define rules for contact form fields (matches App.tsx ContactPage)
   validator
     .setRule('name', {
       required: true,
       minLength: 2,
-      maxLength: 100,
+      maxLength: 150,
       pattern: /^[a-zA-Z\s'-]+$/
     })
     .setRule('email', {
@@ -74,7 +74,7 @@ export function setupContactFormValidation() {
     })
     .setRule('company', {
       required: false,
-      maxLength: 100
+      maxLength: 150
     })
     .setRule('phone', {
       required: false,
@@ -82,15 +82,22 @@ export function setupContactFormValidation() {
     })
     .setRule('message', {
       required: true,
-      minLength: 10,
-      maxLength: 2000,
+      minLength: 20,
+      maxLength: 5000,
       custom: (value) => {
         // Check for spam patterns
-        const spamWords = ['viagra', 'casino', 'lottery']
+        const spamWords = ['viagra', 'casino', 'lottery', 'bitcoin', 'crypto']
         const hasSpam = spamWords.some(word =>
           String(value).toLowerCase().includes(word)
         )
-        return !hasSpam || 'Message contains spam'
+        return !hasSpam || 'Message contains spam/prohibited content'
+      }
+    })
+    .setRule('bot-field', {
+      required: false,
+      custom: (value) => {
+        // Honeypot field - should be empty
+        return !value || 'Bot detection triggered'
       }
     })
 
