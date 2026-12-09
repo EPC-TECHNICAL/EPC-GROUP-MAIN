@@ -159,7 +159,7 @@ export default function App() {
       </header>
       <main id="main">
         <section className="hero" aria-labelledby="hero-heading">
-          <div className="hero__image" role="img" aria-label="Mumbai skyline in India" />
+          <div className="hero__image" role="img" aria-label="Shipping containers and cranes at a port" />
           <div className="hero__shade" />
           <div className="hero__content page-wrap">
             <div className="hero__copy">
