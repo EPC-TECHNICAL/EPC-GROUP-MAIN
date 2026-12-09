@@ -2,6 +2,10 @@
  * Admin Dashboard Styles
  * ============================================================================ */
 
+.admin-login,.admin-dashboard{--k:#101516;--w:#f7f5ef;--hl-k:#39413e;--red:#bc6840;--g:24px;color:var(--w);font-family:Arial,sans-serif}
+.admin-login .admin-logo img{width:136px;filter:brightness(0) invert(1)}
+.admin-login .btn-primary{background:#bc6840;border:0;color:#fff;padding:14px;cursor:pointer}
+
 /* Login Page */
 .admin-login {
   min-height: 100vh;
@@ -561,7 +565,9 @@
   }
 
   .admin-sidebar {
-    display: none;
+    max-height: 45vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--hl-k);
   }
 
   .detail-grid {

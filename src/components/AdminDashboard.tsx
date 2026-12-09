@@ -1,18 +1,6 @@
 import { useEffect, useState } from 'react'
-import { createClient } from '@supabase/supabase-js'
+import { supabase } from '../lib/supabase.js'
 import '../styles/Admin.css'
-
-const supabaseUrl = import.meta.env['VITE_SUPABASE_URL'] as unknown as string || ''
-const supabaseKey = import.meta.env['VITE_SUPABASE_KEY'] as unknown as string || ''
-
-let supabase: any = null
-if (supabaseUrl && supabaseKey) {
-  try {
-    supabase = createClient(supabaseUrl, supabaseKey)
-  } catch (err) {
-    console.error('Failed to initialize Supabase:', err)
-  }
-}
 
 interface Submission {
   id: string

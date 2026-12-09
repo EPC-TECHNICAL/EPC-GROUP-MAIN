@@ -1,36 +1,26 @@
-# EPC GROUP — Frontend Application
+# EPC Group website
 
-A modern React + TypeScript web application for the EPC Group holding company.
+The public site is a Vite and React application. Its contact form writes to Supabase. The existing admin inbox is available at `/#/admin`.
 
-## 🚀 Quick Start
+## Local setup
 
-```bash
-./setup.sh
-npm run dev
+1. Run `npm install`.
+2. Copy `.env.example` to `.env.local` and enter the project's Supabase URL and **publishable** key. Never use a service role key in a Vite environment variable.
+3. In the Supabase SQL editor, run [`supabase/setup.sql`](./supabase/setup.sql). If the table already exists, this script updates the old policies. Review the schema before applying it to a differently structured existing table.
+4. Run `npm run dev`.
+
+The public form inserts into `contact_submissions`. The SQL permits public inserts but limits reads and status updates to users on the `admin_users` allowlist. If the Supabase variables are missing, the form shows a phone contact option instead of pretending a submission succeeded.
+
+To grant inbox access, create the staff member in Supabase Authentication, then run this in the SQL editor with their actual Auth user UUID:
+
+```sql
+insert into public.admin_users (user_id) values ('AUTH_USER_UUID');
 ```
 
-For detailed instructions, see [START_HERE.md](./START_HERE.md)
+The admin page offers sign in only. Use the Supabase dashboard to manage staff accounts. If using [`supabase/triggers.sql`](./supabase/triggers.sql) for notifications, configure the required integration separately.
 
-## 📚 Documentation
+## Checks
 
-- [START_HERE.md](./START_HERE.md) — Main entry point
-- [QUICKSTART.md](./QUICKSTART.md) — 5-minute quick start
-- [DEVELOPER.md](./DEVELOPER.md) — Setup & Git workflow
-- [ARCHITECTURE.md](./ARCHITECTURE.md) — Technical design
-- [COMPONENTS.md](./COMPONENTS.md) — Component patterns
+`npm run build` type checks the TypeScript admin code and builds the production site.
 
-## 👥 Developers
-
-- **Developer 1:** Black Part (src/components/black/)
-- **Developer 2:** White Part (src/components/white/)
-
-## 📦 Built With
-
-- React 19
-- TypeScript
-- Vite
-- TailwindCSS
-
-## 📝 License
-
-Proprietary — EPC Group
+The pre-redesign GitHub version is preserved on the [`archive/pre-redesign-2026-12-10` branch](https://github.com/EPC-TECHNICAL/EPC-GROUP-MAIN/tree/archive/pre-redesign-2026-12-10).
