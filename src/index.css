@@ -239,6 +239,17 @@ nav a[aria-current] {
   }
 }
 
+form button.btn {
+  grid-column: 1 / -1;
+}
+
+@media (hover: hover) {
+  form button.btn:hover {
+    background: #fff;
+    color: #000;
+  }
+}
+
 .btn:active {
   transform: scale(.98);
 }
@@ -364,15 +375,22 @@ label {
   grid-column: span 6;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
 }
 
 label.full {
   grid-column: 1 / -1;
 }
 
-input,
-textarea {
+label span {
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input {
   font: 400 16px Geist;
   background: #000;
   color: #fff;
@@ -380,6 +398,43 @@ textarea {
   border-bottom: 1px solid #fff;
   padding: 12px 0;
   border-radius: 0;
+  transition: all 0.3s ease;
+}
+
+input::placeholder {
+  color: #999;
+}
+
+input:focus {
+  outline: none;
+  border-bottom-color: var(--red);
+}
+
+textarea {
+  font: 400 16px Geist;
+  background: #fff;
+  color: #333;
+  border: 2px solid #fff;
+  padding: 16px;
+  border-radius: 4px;
+  grid-column: 1 / -1;
+  transition: all 0.3s ease;
+  resize: vertical;
+  min-height: 150px;
+}
+
+textarea::placeholder {
+  color: #999;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px rgba(229, 35, 27, 0.2);
+}
+
+textarea:hover {
+  border-color: #f0f0f0;
 }
 
 .rays line {

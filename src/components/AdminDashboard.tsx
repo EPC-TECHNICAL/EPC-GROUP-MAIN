@@ -4,7 +4,15 @@ import '../styles/Admin.css'
 
 const supabaseUrl = import.meta.env['VITE_SUPABASE_URL'] as unknown as string || ''
 const supabaseKey = import.meta.env['VITE_SUPABASE_KEY'] as unknown as string || ''
-const supabase = createClient(supabaseUrl, supabaseKey)
+
+let supabase: any = null
+if (supabaseUrl && supabaseKey) {
+  try {
+    supabase = createClient(supabaseUrl, supabaseKey)
+  } catch (err) {
+    console.error('Failed to initialize Supabase:', err)
+  }
+}
 
 interface Submission {
   id: string
@@ -36,6 +44,12 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
     setLoading(true)
     setError('')
 
+    if (!supabase) {
+      setError('Database not configured. Set environment variables.')
+      setLoading(false)
+      return
+    }
+
     try {
       let query = supabase
         .from('contact_submissions')
@@ -62,6 +76,11 @@ export function AdminDashboard({ onLogout }: AdminDashboardProps) {
   }
 
   const updateStatus = async (id: string, newStatus: string) => {
+    if (!supabase) {
+      setError('Database not configured.')
+      return
+    }
+
     try {
       const { error } = await supabase
         .from('contact_submissions')

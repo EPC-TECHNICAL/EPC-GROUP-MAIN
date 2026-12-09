@@ -5,9 +5,17 @@ import AdminLogin from './components/AdminLogin'
 import AdminDashboard from './components/AdminDashboard'
 import { aboutParagraphs, aboutLocations } from './aboutCopy'
 
-const supabaseUrl = import.meta.env['VITE_SUPABASE_URL'] as unknown as string || ''
-const supabaseKey = import.meta.env['VITE_SUPABASE_KEY'] as unknown as string || ''
-const supabase = createClient(supabaseUrl, supabaseKey)
+const supabaseUrl = import.meta.env['VITE_SUPABASE_URL'] as unknown as string || 'https://placeholder.supabase.co'
+const supabaseKey = import.meta.env['VITE_SUPABASE_KEY'] as unknown as string || 'placeholder-key'
+
+let supabase: any = null
+try {
+  if (supabaseUrl && supabaseKey && !supabaseUrl.includes('placeholder')) {
+    supabase = createClient(supabaseUrl, supabaseKey)
+  }
+} catch (err) {
+  console.warn('Supabase initialization failed:', err)
+}
 
 const groupMotion = new URL('../assets/hero-bg.mp4', import.meta.url).href
 
@@ -317,6 +325,12 @@ const ContactPage = () => {
     setLoading(true)
 
     try {
+      if (!supabase) {
+        setErrors({ submit: 'Database not configured. Please set environment variables.' })
+        setLoading(false)
+        return
+      }
+
       const { error } = await supabase.from('contact_submissions').insert([
         {
           name: formData.name,
@@ -359,7 +373,7 @@ const ContactPage = () => {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '24px' }}>
+      <form onSubmit={handleSubmit} style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '24px' }}>
         <label>
           <span className="mono">Name</span>
           <input
@@ -449,8 +463,10 @@ export default function App() {
   useEffect(() => {
     const checkSession = async () => {
       try {
-        const { data: { session } } = await supabase.auth.getSession()
-        setAdminSession(session)
+        if (supabase) {
+          const { data: { session } } = await supabase.auth.getSession()
+          setAdminSession(session)
+        }
       } catch (err) {
         console.error('Session check failed:', err)
       } finally {
@@ -461,11 +477,13 @@ export default function App() {
     checkSession()
 
     // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setAdminSession(session)
-    })
+    if (supabase) {
+      const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+        setAdminSession(session)
+      })
 
-    return () => subscription?.unsubscribe()
+      return () => data?.subscription?.unsubscribe()
+    }
   }, [])
 
   useEffect(() => {
@@ -509,6 +527,13 @@ export default function App() {
 
   // Admin route logic
   if (currentPath === '/admin') {
+    if (!supabase) {
+      return <div style={{ padding: '20px', background: 'var(--k)', color: 'var(--w)', minHeight: '100vh' }}>
+        <h2>Admin access requires configuration</h2>
+        <p>Please set Supabase environment variables</p>
+      </div>
+    }
+
     if (adminLoading) {
       return <div style={{ background: 'var(--k)', minHeight: '100vh' }} />
     }

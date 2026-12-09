@@ -4,7 +4,15 @@ import '../styles/Admin.css'
 
 const supabaseUrl = import.meta.env['VITE_SUPABASE_URL'] as unknown as string || ''
 const supabaseKey = import.meta.env['VITE_SUPABASE_KEY'] as unknown as string || ''
-const supabase = createClient(supabaseUrl, supabaseKey)
+
+let supabase: any = null
+if (supabaseUrl && supabaseKey) {
+  try {
+    supabase = createClient(supabaseUrl, supabaseKey)
+  } catch (err) {
+    console.error('Failed to initialize Supabase:', err)
+  }
+}
 
 interface AdminLoginProps {
   onLoginSuccess: (session: any) => void
@@ -21,6 +29,12 @@ export function AdminLogin({ onLoginSuccess }: AdminLoginProps) {
     e.preventDefault()
     setLoading(true)
     setError('')
+
+    if (!supabase) {
+      setError('Admin access requires Supabase configuration. Set VITE_SUPABASE_URL and VITE_SUPABASE_KEY environment variables.')
+      setLoading(false)
+      return
+    }
 
     try {
       if (mode === 'login') {
