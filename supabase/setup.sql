@@ -50,6 +50,7 @@ create policy "Admin contact read" on public.contact_submissions
 create policy "Admin contact update" on public.contact_submissions
   for update to authenticated using (public.is_epc_admin()) with check (public.is_epc_admin());
 
-grant insert on public.contact_submissions to anon, authenticated;
+revoke insert on public.contact_submissions from anon, authenticated;
+grant insert (name, company, email, phone, message) on public.contact_submissions to anon, authenticated;
 revoke update on public.contact_submissions from authenticated;
 grant select, update(status) on public.contact_submissions to authenticated;
