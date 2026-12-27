@@ -1,0 +1,80 @@
+/* EPC Admin design tokens. One accent, one neutral family, one radius system.
+   Radius rule: cards 16px, controls (inputs, buttons) 10px, pills and badges full. */
+.ax {
+  --ax-bg: #0a0e0d;
+  --ax-surface: #111715;
+  --ax-surface-2: #172019;
+  --ax-surface-3: #1d2822;
+  --ax-line: rgb(255 255 255 / 0.08);
+  --ax-line-strong: rgb(255 255 255 / 0.16);
+  --ax-text: #e9eeea;
+  --ax-muted: #93a199;
+  --ax-faint: #66746c;
+  --ax-accent: #5bd69a;
+  --ax-accent-ink: #06150e;
+  --ax-accent-soft: rgb(91 214 154 / 0.12);
+  --ax-danger: #f08273;
+  --ax-danger-soft: rgb(240 130 115 / 0.12);
+  --ax-warn: #e2b659;
+  --ax-warn-soft: rgb(226 182 89 / 0.12);
+  --ax-r-card: 16px;
+  --ax-r-ctl: 10px;
+  --ax-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ax-shadow: 0 18px 50px rgb(0 0 0 / 0.35);
+  font-family: Geist, Arial, sans-serif;
+  color: var(--ax-text);
+  background: var(--ax-bg);
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+}
+.ax *, .ax *::before, .ax *::after { box-sizing: border-box; }
+.ax :focus-visible { outline: 2px solid var(--ax-accent); outline-offset: 2px; }
+.ax .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Shared building blocks used by every panel */
+.ax-card {
+  background: var(--ax-surface);
+  border: 1px solid var(--ax-line);
+  border-radius: var(--ax-r-card);
+  padding: 22px;
+}
+.ax-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 40px; padding: 0 16px; border-radius: var(--ax-r-ctl);
+  border: 1px solid var(--ax-line-strong); background: transparent; color: var(--ax-text);
+  font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  transition: transform .2s var(--ax-ease), background-color .2s, border-color .2s;
+}
+.ax-btn:hover { background: var(--ax-surface-3); }
+.ax-btn:active { transform: scale(0.97); }
+.ax-btn:disabled { opacity: .5; cursor: not-allowed; }
+.ax-btn--primary { background: var(--ax-accent); border-color: var(--ax-accent); color: var(--ax-accent-ink); }
+.ax-btn--primary:hover { background: #7ae4b0; }
+.ax-btn--danger { color: var(--ax-danger); border-color: var(--ax-danger-soft); }
+.ax-input, .ax-select, .ax-textarea {
+  width: 100%; min-height: 42px; padding: 10px 13px; border-radius: var(--ax-r-ctl);
+  border: 1px solid var(--ax-line-strong); background: var(--ax-surface-2); color: var(--ax-text);
+  font: inherit; font-size: 14px;
+}
+.ax-textarea { min-height: 140px; resize: vertical; line-height: 1.55; }
+.ax-input::placeholder, .ax-textarea::placeholder { color: var(--ax-faint); }
+.ax-label { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 600; color: var(--ax-muted); }
+.ax-field { margin-bottom: 16px; }
+.ax-error { padding: 11px 14px; border-radius: var(--ax-r-ctl); background: var(--ax-danger-soft); color: var(--ax-danger); font-size: 13px; line-height: 1.5; }
+.ax-ok { padding: 11px 14px; border-radius: var(--ax-r-ctl); background: var(--ax-accent-soft); color: var(--ax-accent); font-size: 13px; }
+.ax-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 9px; border-radius: 999px; font-size: 11px; font-weight: 700; letter-spacing: .02em; background: var(--ax-surface-3); color: var(--ax-muted); }
+.ax-badge--accent { background: var(--ax-accent-soft); color: var(--ax-accent); }
+.ax-badge--warn { background: var(--ax-warn-soft); color: var(--ax-warn); }
+.ax-badge--danger { background: var(--ax-danger-soft); color: var(--ax-danger); }
+.ax-h1 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -.045em; line-height: 1.05; margin: 0; }
+.ax-sub { color: var(--ax-muted); font-size: 14px; line-height: 1.6; margin: 8px 0 0; max-width: 62ch; }
+.ax-num { font-variant-numeric: tabular-nums; }
+
+/* Skeleton shimmer (loading state) */
+.ax-skeleton { border-radius: var(--ax-r-ctl); background: linear-gradient(100deg, var(--ax-surface-2) 30%, var(--ax-surface-3) 50%, var(--ax-surface-2) 70%); background-size: 200% 100%; animation: ax-shimmer 1.4s linear infinite; }
+@keyframes ax-shimmer { to { background-position: -200% 0; } }
+
+/* Scroll-driven reveal: pure CSS where supported, panels also use motion/react whileInView */
+@media (prefers-reduced-motion: reduce) {
+  .ax *, .ax *::before, .ax *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
